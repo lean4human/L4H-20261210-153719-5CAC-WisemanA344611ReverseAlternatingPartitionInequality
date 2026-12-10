@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153719-5CAC-WisemanA344611ReverseAlternatingPartitionInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write each integer partition as a weakly decreasing list of positive parts $\\lambda=(\\lambda_1,\\ldots,\\lambda_k)$. Define its reverse-alternating sum by\n$$R(\\lambda)=\\sum_{i=1}^{k}(-1)^{k-i}\\lambda_i.$$\n\nFor $n\\in\\mathbb{N}_0$, let $a(n)$ count the partitions of $2n$ with $R(\\lambda)\\ge 0$, and let $b(n)$ count the partitions of $2n+1$ into an odd number of parts. Prove that $a(n)\\le b(n)$ for every $n\\in\\mathbb{N}_0$.",
+          "title": "Wiseman’s inequality for partitions with nonnegative reverse-alternating sum (OEIS A344611)",
+          "value": "The comparison bounds a signed-statistic count at even weight by a length-parity count at the next weight."
+        },
+        "zh": {
+          "statement": "把整数分拆写为由正整数部件组成的非增序列 $\\lambda=(\\lambda_1,\\ldots,\\lambda_k)$。定义其反向交错和为\n$$R(\\lambda)=\\sum_{i=1}^{k}(-1)^{k-i}\\lambda_i.$$\n\n对 $n\\in\\mathbb{N}_0$，设 $a(n)$ 为 $2n$ 的分拆中满足 $R(\\lambda)\\ge 0$ 的个数，$b(n)$ 为 $2n+1$ 的分拆中部件个数为奇数的个数。证明对每个 $n\\in\\mathbb{N}_0$ 都有 $a(n)\\le b(n)$。",
+          "title": "Wiseman 的非负反向交错和分拆计数不等式（OEIS A344611）",
+          "value": "这项比较用下一奇数权重处按部件个数奇偶性得到的计数，为偶数权重处按反向交错和筛选的分拆数给出上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "A344611, revision 27, first line of FORMULA, “Conjecture: a(n) <= A160786(n).” NAME and COMMENTS define the left-hand count and its statistic. OFFSET and the first column of EXAMPLE include n = 0.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman posed the sequence comparison in OEIS A344611. The cited Trureturing theorem result proves the full comparison by an injection into odd-length partitions.",
+        "revision": "7d35f6455b26909a3c1f241ae656e04a52711102",
+        "sha256": "c8734930d5defb9ce43c2daf92b7242cd16cbda925e81ee93e6e78a65b2328db"
+      },
+      "state": "preparing",
+      "target_digest": "954b945f01ad69a38955a0eedef6893a76670c5d011fc9ff109f53c9ad22c380"
+    }
+  }
 }
