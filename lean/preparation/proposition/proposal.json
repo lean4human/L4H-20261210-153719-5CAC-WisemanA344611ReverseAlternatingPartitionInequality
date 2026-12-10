@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write each integer partition as a weakly decreasing list of positive parts $\\lambda=(\\lambda_1,\\ldots,\\lambda_k)$.",
+      "id": "partition-domain",
+      "lean_fragment": "noncomputable def A344611.reverseAlternatingSum {m : ℕ} (p : Nat.Partition m) : ℤ :=\n  (A344611.sumsFrom 0 (p.parts.sort (· ≥ ·))).getLastD 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$R(\\lambda)=\\sum_{i=1}^{k}(-1)^{k-i}\\lambda_i.$$",
+      "id": "reverse-alternating-sum",
+      "lean_fragment": "def A344611.sumsFrom (z : ℤ) : List ℕ → List ℤ\n  | [] => []\n  | a :: q => ((a : ℤ) - z) :: A344611.sumsFrom ((a : ℤ) - z) q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty partition is the unique partition of $0$ and has $R(())=0$.",
+      "id": "empty-partition",
+      "lean_fragment": "(A344611.sumsFrom 0 (p.parts.sort (· ≥ ·))).getLastD 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a(n)$ count the partitions of $2n$ with $R(\\lambda)\\ge 0$",
+      "id": "left-count",
+      "lean_fragment": "Nat.card {p : Nat.Partition (2 * n) // 0 ≤ A344611.reverseAlternatingSum p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $b(n)$ count the partitions of $2n+1$ into an odd number of parts.",
+      "id": "right-count",
+      "lean_fragment": "Nat.card {p : Nat.Partition (2 * n + 1) // Odd p.parts.card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)\\le b(n)$ for every $n\\in\\mathbb{N}_0$.",
+      "id": "universal-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, A344611.nonnegativeCount n ≤ A344611.oddLengthCount n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d35f6455b26909a3c1f241ae656e04a52711102",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives the signed statistic an integer value, includes the empty partition, and expresses the comparison as a cardinality inequality for every natural index.",
+      "credit": "Gus Wiseman posed the comparison in OEIS A344611. The fixed Trureturing theorem result supplies the full later proof by an injection into odd-length partitions.",
+      "motivation": "Compare two partition counts at successive weights. A signed statistic selects the partitions at even weight, and length parity selects the partitions at the next odd weight.",
+      "statement": "Write each integer partition as a weakly decreasing list of positive parts $\\lambda=(\\lambda_1,\\ldots,\\lambda_k)$. Define its reverse-alternating sum by\n$$R(\\lambda)=\\sum_{i=1}^{k}(-1)^{k-i}\\lambda_i.$$\n\nFor $n\\in\\mathbb{N}_0$, let $a(n)$ count the partitions of $2n$ with $R(\\lambda)\\ge 0$, and let $b(n)$ count the partitions of $2n+1$ into an odd number of parts. Prove that $a(n)\\le b(n)$ for every $n\\in\\mathbb{N}_0$.",
+      "title": "Wiseman’s inequality for partitions with nonnegative reverse-alternating sum (OEIS A344611)"
+    },
+    "zh": {
+      "contribution": "形式化给出反向交错和的整数值和空分拆的默认值，并把猜想写成对每个自然数下标成立的有限分拆子类型基数不等式。",
+      "credit": "Gus Wiseman 在 OEIS A344611 提出这项比较。固定提交中的 Trureturing 定理 result 通过到奇长度分拆的单射给出完整证明。",
+      "motivation": "这项比较连接相邻权重处的两种分拆计数。偶数权重按带符号的反向交错和筛选，下一奇数权重按部件个数的奇偶性筛选。",
+      "statement": "把整数分拆写为由正整数部件组成的非增序列 $\\lambda=(\\lambda_1,\\ldots,\\lambda_k)$。定义其反向交错和为\n$$R(\\lambda)=\\sum_{i=1}^{k}(-1)^{k-i}\\lambda_i.$$\n\n对 $n\\in\\mathbb{N}_0$，设 $a(n)$ 为 $2n$ 的分拆中满足 $R(\\lambda)\\ge 0$ 的个数，$b(n)$ 为 $2n+1$ 的分拆中部件个数为奇数的个数。证明对每个 $n\\in\\mathbb{N}_0$ 都有 $a(n)\\le b(n)$。",
+      "title": "Wiseman 的非负反向交错和分拆计数不等式（OEIS A344611）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153719-5CAC-WisemanA344611ReverseAlternatingPartitionInequality",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the empty partition has endpoint zero and the unique partition of one has odd length, so the two counts are both one.",
+    "correspondence": {
+      "conclusion": "For each natural n the count of nonnegative endpoints at weight 2n is at most the odd-length count at weight 2n+1.",
+      "correspondence": "The sign (−1)^(k−i) follows from repeatedly subtracting the previous integer endpoint. Nat.card counts the two filtered partition types, with the weak comparison in the source direction.",
+      "definitions": "Lean sorts each partition's positive parts decreasingly and iterates integer subtraction from zero. Its final endpoint gives R, and the two filters encode nonnegative R and odd length.",
+      "hypotheses": "Each index is natural, starting at zero. Nat.Partition enforces positive parts and exact weight, allows repeats, and gives the unique empty partition at weight zero.",
+      "reviewer": "site-review-xZ1hUnGB3mOkTIZmRtH5PE08Xj_XMU_SDIcfZwWluE4",
+      "scope": "The frozen claim is the first FORMULA conjecture of A344611. The archive lists uniform strictness for n ≥ 4 and the adjacent A344743 comparison as distinct questions.",
+      "source_statement": "OEIS A344611 FORMULA first line conjectures a(n) ≤ A160786(n). NAME, OFFSET, COMMENTS and EXAMPLE specify the left count, its signed statistic and its zero index."
+    },
+    "dependencies": "The target imports Mathlib. The comparison-sequence identification is recorded in the cited OEIS entries and source archive. The Trureturing result is used by the later Solution file.",
+    "domains": "The index, weights, lengths and counts are natural numbers. Parts are positive naturals and the alternating accumulator takes values in the integers.",
+    "nonvacuity": "At positive n the single part 2n satisfies the left filter. The single part 2n+1 satisfies the right filter for every n, and the empty partition supplies the zero case.",
+    "preparer": "site-publication-7d35f6455b26909a3c1f241ae656e04a52711102",
+    "reviewer": "site-review-xZ1hUnGB3mOkTIZmRtH5PE08Xj_XMU_SDIcfZwWluE4",
+    "source_sha256": "c8734930d5defb9ce43c2daf92b7242cd16cbda925e81ee93e6e78a65b2328db",
+    "target_digest": "954b945f01ad69a38955a0eedef6893a76670c5d011fc9ff109f53c9ad22c380"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "A344611, revision 27, first line of FORMULA, “Conjecture: a(n) <= A160786(n).” NAME and COMMENTS define the left-hand count and its statistic. OFFSET and the first column of EXAMPLE include n = 0.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman posed the sequence comparison in OEIS A344611. The cited Trureturing theorem result proves the full comparison by an injection into odd-length partitions.",
+    "revision": "7d35f6455b26909a3c1f241ae656e04a52711102",
+    "sha256": "c8734930d5defb9ce43c2daf92b7242cd16cbda925e81ee93e6e78a65b2328db"
+  },
+  "source_digest": "c8734930d5defb9ce43c2daf92b7242cd16cbda925e81ee93e6e78a65b2328db",
+  "sources": {
+    "README.md": {
+      "sha256": "c8734930d5defb9ce43c2daf92b7242cd16cbda925e81ee93e6e78a65b2328db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Integer accumulators after reading successive parts. -/\ndef A344611.sumsFrom (z : ℤ) : List ℕ → List ℤ\n  | [] => []\n  | a :: q => ((a : ℤ) - z) :: A344611.sumsFrom ((a : ℤ) - z) q\n\n/-- The reverse-alternating sum of the parts in weakly decreasing order. -/\nnoncomputable def A344611.reverseAlternatingSum {m : ℕ} (p : Nat.Partition m) : ℤ :=\n  (A344611.sumsFrom 0 (p.parts.sort (· ≥ ·))).getLastD 0\n\n/-- The number of partitions of twice the index with nonnegative sum in this sense. -/\nnoncomputable def A344611.nonnegativeCount (n : ℕ) : ℕ :=\n  Nat.card {p : Nat.Partition (2 * n) // 0 ≤ A344611.reverseAlternatingSum p}\n\n/-- The number of partitions of twice the index plus one into an odd number of parts. -/\nnoncomputable def A344611.oddLengthCount (n : ℕ) : ℕ :=\n  Nat.card {p : Nat.Partition (2 * n + 1) // Odd p.parts.card}\n\n/-- Wiseman's comparison at every natural index, including zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, A344611.nonnegativeCount n ≤ A344611.oddLengthCount n\n",
+    "state": "preparing",
+    "target_digest": "954b945f01ad69a38955a0eedef6893a76670c5d011fc9ff109f53c9ad22c380"
+  },
+  "target_id": "proposition"
+}

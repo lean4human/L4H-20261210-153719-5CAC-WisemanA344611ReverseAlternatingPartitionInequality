@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 0 the positivity condition forces the multiset and its sorted list to be empty.",
+      "clause": "partition-domain",
+      "conclusion": "The sorted input uses the same positive parts, in the order needed by the signed statistic on the source partitions.",
+      "definitions": "Nat.Partition m stores a multiset of positive natural parts with sum m. Sorting by ≥ gives its unique weakly decreasing list and retains multiplicities.",
+      "dependencies": "Mathlib supplies Nat.Partition and multiset sorting. The decreasing order appears explicitly in the frozen definition.",
+      "hypotheses": "The partition type carries positivity and the weight condition. Equal parts are permitted, as the frozen assumptions and OEIS examples specify.",
+      "nonvacuity": "There is a partition of each natural weight, since the empty list represents zero and a singleton of size m represents positive m.",
+      "quantifiers": "The statistic is defined on partitions of any natural weight m. The conjecture uses it at weight 2n for each natural n.",
+      "scope_and_credit": "Gus Wiseman's NAME and COMMENTS specify integer partitions and their statistic. EXAMPLE includes repeated parts at the smallest positive weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has no endpoint and uses the default zero. A singleton has endpoint equal to its sole part.",
+      "clause": "reverse-alternating-sum",
+      "conclusion": "The last part has positive sign, and the signs then alternate toward the first part. The integer endpoint agrees with R(λ).",
+      "definitions": "Starting at z₀ = 0, the Lean recurrence sets zᵢ = λᵢ − zᵢ₋₁ in ℤ. At the endpoint each λᵢ has coefficient (−1)^(k−i).",
+      "dependencies": "The recurrence uses integer subtraction. The surrounding definition feeds the sorted parts from initial zero and uses getLastD 0.",
+      "hypotheses": "The definition takes the weakly decreasing list of parts. Repeated equal parts occupy separate positions with their own signs.",
+      "nonvacuity": "For the decreasing partition (2,1), the recurrence gives 2 then −1. This realizes a negative endpoint and distinguishes the source sign convention.",
+      "quantifiers": "The sum includes every index i from 1 through the length k of the sorted partition, with each occurrence of a repeated part included.",
+      "scope_and_credit": "This is the statistic defined in Gus Wiseman's A344611 COMMENTS, with the empty case illustrated in EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the two counts both equal one, from the empty partition at weight zero and the singleton (1) at weight one.",
+      "clause": "empty-partition",
+      "conclusion": "With empty input, getLastD 0 gives R(()) = 0, so the weak nonnegative filter includes the only partition of weight zero.",
+      "definitions": "A sum of positive parts has weight zero precisely when the parts multiset is empty. The clause | [] => [] yields no accumulator entries.",
+      "dependencies": "The boundary uses the Nat.Partition weight condition, the empty recurrence case and the explicit integer default.",
+      "hypotheses": "The source allows zero as its first index. The positive-part convention applies to each part and allows the empty multiset.",
+      "nonvacuity": "The empty partition witnesses membership in the left subtype at n = 0, and (1) witnesses membership on the right.",
+      "quantifiers": "The boundary case concerns the unique partition of weight zero and the universally quantified natural index n = 0.",
+      "scope_and_credit": "A344611 OFFSET starts at zero. The first EXAMPLE column lists the empty partition and the first DATA entry is one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the empty partition qualifies. At n = 1 the partitions (2) and (1,1) qualify with endpoints 2 and 0.",
+      "clause": "left-count",
+      "conclusion": "The weight 2n and the weak inequality 0 ≤ R preserve the count specified by A344611, including equality cases.",
+      "definitions": "Nat.card counts the subtype selected by the integer predicate 0 ≤ reverseAlternatingSum p. Each partition is counted once.",
+      "dependencies": "The fixed-weight partition types are finite, and Nat.card takes the cardinality of the subtype cut out by the signed statistic.",
+      "hypotheses": "All parts are positive by the partition type. The only additional membership test is the nonnegative signed endpoint.",
+      "nonvacuity": "For every positive n the singleton (2n) has a positive endpoint, and the empty partition supplies the zero index.",
+      "quantifiers": "For each natural index n, the left count ranges over all partitions of exactly the even weight 2n.",
+      "scope_and_credit": "The count is Gus Wiseman's A344611 NAME and FORMULA left side. The FORMULA generating function also refers to A344650, which the source link names as the strict odd-length partition count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, (1) is the sole partition of weight one. At n = 1, (3) and (1,1,1) have odd length at weight three.",
+      "clause": "right-count",
+      "conclusion": "A160786 at index n is A027193 at weight 2n+1, yielding the same odd-length partition count as the Lean subtype.",
+      "definitions": "The multiset cardinality p.parts.card counts parts with multiplicity, and Odd tests that natural-number length.",
+      "dependencies": "Mathlib supplies partition parts, multiset cardinality, Odd and Nat.card. The sequence identification is recorded in A160786 FORMULA and A027193 NAME.",
+      "hypotheses": "The right subtype imposes exactly the odd length test on positive parts of the specified total weight. Individual part sizes may be even or odd.",
+      "nonvacuity": "For any n the partition (2n+1) exists and has length one, so the right subtype has a member.",
+      "quantifiers": "For each natural n, the right count ranges over all partitions at the next weight 2n+1.",
+      "scope_and_credit": "A344611 FORMULA names A160786 as the comparison sequence. Its supporting OEIS entries supply the length-parity interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source starts at n = 0, where both sides equal one. The source finite difference prefix starts with four equalities.",
+      "clause": "universal-comparison",
+      "conclusion": "The natural cardinality comparison is weak ≤, with the A344611 count on the left and the A160786 count on the right.",
+      "definitions": "The left function counts qualifying partitions of 2n. The right function counts partitions of 2n+1 with odd length.",
+      "dependencies": "The frozen target uses Mathlib and its local count definitions. The fixed Trureturing theorem is evidence for the later proof submission.",
+      "hypotheses": "All membership conditions are internal to the two counts. There is no precondition on n beyond its natural-number type.",
+      "nonvacuity": "The domain contains zero and all positive indices, and each side counts a nonempty finite subtype at every allowed index.",
+      "quantifiers": "The outer binder ranges over every natural index, including zero, with no upper bound and no subsidiary hypotheses.",
+      "scope_and_credit": "Wiseman posed the comparison in OEIS A344611. The fixed Trureturing result proves this full comparison, and the archive records a separate uniform strictness question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "08368db8b30d8f959d3c92c2aff4a5fbb3dd90180976c8980ec85780955580e7",
+  "repository": "lean4human/L4H-20261210-153719-5CAC-WisemanA344611ReverseAlternatingPartitionInequality",
+  "reviewer_operation": "site-review-xZ1hUnGB3mOkTIZmRtH5PE08Xj_XMU_SDIcfZwWluE4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A344611 NAME and COMMENTS fix the partition statistic and the nonnegative left count. OFFSET and EXAMPLE include zero, the empty partition, and repeated parts. The first FORMULA sentence supplies the weak comparison and its direction. The archive records A160786(n) = A027193(2n+1) and the odd-length interpretation of A027193. The six clauses cover both counts, their domains and filters, the sign convention, the empty case and the universal conclusion in the same frozen statement.",
+  "source_digest": "c8734930d5defb9ce43c2daf92b7242cd16cbda925e81ee93e6e78a65b2328db",
+  "target_id": "proposition"
+}
