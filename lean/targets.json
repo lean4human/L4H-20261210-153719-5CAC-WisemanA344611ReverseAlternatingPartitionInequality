@@ -24,6 +24,30 @@
           "value": "这项比较用下一奇数权重处按部件个数奇偶性得到的计数，为偶数权重处按反向交错和筛选的分拆数给出上界。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the empty partition has endpoint zero and the unique partition of one has odd length, so the two counts are both one.",
+        "correspondence": {
+          "conclusion": "For each natural n the count of nonnegative endpoints at weight 2n is at most the odd-length count at weight 2n+1.",
+          "correspondence": "The sign (−1)^(k−i) follows from repeatedly subtracting the previous integer endpoint. Nat.card counts the two filtered partition types, with the weak comparison in the source direction.",
+          "definitions": "Lean sorts each partition's positive parts decreasingly and iterates integer subtraction from zero. Its final endpoint gives R, and the two filters encode nonnegative R and odd length.",
+          "hypotheses": "Each index is natural, starting at zero. Nat.Partition enforces positive parts and exact weight, allows repeats, and gives the unique empty partition at weight zero.",
+          "reviewer": "site-review-xZ1hUnGB3mOkTIZmRtH5PE08Xj_XMU_SDIcfZwWluE4",
+          "scope": "The frozen claim is the first FORMULA conjecture of A344611. The archive lists uniform strictness for n ≥ 4 and the adjacent A344743 comparison as distinct questions.",
+          "source_statement": "OEIS A344611 FORMULA first line conjectures a(n) ≤ A160786(n). NAME, OFFSET, COMMENTS and EXAMPLE specify the left count, its signed statistic and its zero index."
+        },
+        "dependencies": "The target imports Mathlib. The comparison-sequence identification is recorded in the cited OEIS entries and source archive. The Trureturing result is used by the later Solution file.",
+        "domains": "The index, weights, lengths and counts are natural numbers. Parts are positive naturals and the alternating accumulator takes values in the integers.",
+        "evidence": {
+          "audit_sha256": "71dc99e6c5df0ef3f13f58b0a20e08136718d922752bb8ce4da95075109b9f02",
+          "owner_pull_request": 1,
+          "proposal_sha256": "08368db8b30d8f959d3c92c2aff4a5fbb3dd90180976c8980ec85780955580e7"
+        },
+        "nonvacuity": "At positive n the single part 2n satisfies the left filter. The single part 2n+1 satisfies the right filter for every n, and the empty partition supplies the zero case.",
+        "preparer": "site-publication-7d35f6455b26909a3c1f241ae656e04a52711102",
+        "reviewer": "site-review-xZ1hUnGB3mOkTIZmRtH5PE08Xj_XMU_SDIcfZwWluE4",
+        "source_sha256": "c8734930d5defb9ce43c2daf92b7242cd16cbda925e81ee93e6e78a65b2328db",
+        "target_digest": "954b945f01ad69a38955a0eedef6893a76670c5d011fc9ff109f53c9ad22c380"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "7d35f6455b26909a3c1f241ae656e04a52711102",
         "sha256": "c8734930d5defb9ce43c2daf92b7242cd16cbda925e81ee93e6e78a65b2328db"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "954b945f01ad69a38955a0eedef6893a76670c5d011fc9ff109f53c9ad22c380"
     }
   }
